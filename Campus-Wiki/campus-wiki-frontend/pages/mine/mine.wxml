@@ -1,0 +1,14 @@
+<view class="mine-header">
+  <view class="avatar-box"><open-data type="userAvatarUrl"></open-data></view>
+  <view class="nickname"><open-data type="userNickName"></open-data></view>
+  <view class="bio">欢迎来到开源知识库</view>
+</view>
+
+<view class="menu-list">
+  <van-cell-group inset>
+    <van-cell title="我的下载记录" icon="down" is-link bind:click="goToDownloads" />
+    <van-cell title="我发布的资料" icon="send-gift-o" is-link bind:click="goToMyPublished" />
+    <van-cell title="联系客服" icon="service-o" is-link />
+    <van-cell title="关于我们" icon="info-o" is-link />
+  </van-cell-group>
+</view>

@@ -1,0 +1,52 @@
+<view class="header-card">
+  <view class="title">{{resource.title}}</view>
+  <view class="meta-info">格式: {{resource.file_format}} | 关联课程: {{resource.course_name || '无'}}</view>
+  
+  <view class="rating-box">
+    <text style="margin-right: 10px; font-weight: bold; color:#333">综合评价</text>
+    <van-rate value="{{resource.avg_rating}}" readonly allow-half size="20" />
+    <view class="rating-score">{{resource.avg_rating > 0 ? resource.avg_rating : '暂无'}}</view>
+  </view>
+</view>
+
+<van-tabs active="{{ activeTab }}">
+  <van-tab title="操作与打分">
+    <view style="padding: 20px; background: #fff;">
+      <view class="action-buttons">
+        <van-button type="info" block style="flex:1" bind:click="downloadFile">下载文件</van-button>
+        <van-button type="info" plain block style="flex:1" open-type="share">分享资料</van-button>
+      </view>
+    </view>
+
+    <view style="margin-top: 10px; background: #fff; padding: 20px;">
+      <view style="font-size: 15px; font-weight:bold; margin-bottom: 15px;">🌟 给该资料打分 (限1次)</view>
+      <view style="display: flex; justify-content: space-between; align-items: center;">
+        <van-rate value="{{myRating}}" bind:change="onRateChange" size="28" readonly="{{hasRated}}" />
+        <van-button size="small" type="{{hasRated ? 'default' : 'warning'}}" bind:click="submitRating" disabled="{{hasRated}}">
+          {{hasRated ? '已打分' : '提交评分'}}
+        </van-button>
+      </view>
+    </view>
+  </van-tab>
+
+  <van-tab title="评论区 ({{reviews.length}})">
+    <view class="comment-list">
+      <block wx:if="{{reviews.length > 0}}">
+        <view class="comment-item" wx:for="{{reviews}}" wx:key="id">
+          <image class="avatar" src="{{item.avatar}}"></image>
+          <view class="comment-right">
+            <view class="user-name">{{item.nickname}}</view>
+            <view class="time">{{item.create_time}}</view>
+            <view class="content">{{item.comment}}</view>
+          </view>
+        </view>
+      </block>
+      <view wx:else class="empty-box">暂无评价，快来抢沙发吧~</view>
+    </view>
+  </van-tab>
+</van-tabs>
+
+<view class="fixed-bottom">
+  <input class="comment-input" placeholder="写下你的评价..." value="{{myComment}}" bindinput="onCommentInput" cursor-spacing="20" />
+  <van-button type="info" size="small" round bind:click="submitComment">发送</van-button>
+</view>

@@ -1,0 +1,47 @@
+<view class="search-box" bindtap="goToSearch">
+  <van-search disabled placeholder="全站搜索资料名称或关键字" shape="round" />
+</view>
+
+<van-tabs active="{{ activeZone }}" bind:change="onChangeZone" color="#1989fa" sticky>
+  <van-tab title="课程相关" name="课程相关"></van-tab>
+  <van-tab title="考研资料" name="考研资料"></van-tab>
+  <van-tab title="就业分享" name="就业分享"></van-tab>
+</van-tabs>
+
+<view class="content-area">
+  <view wx:if="{{activeZone === '课程相关'}}" class="grid-box">
+    <view class="grid-item" wx:for="{{colleges}}" wx:key="name" bindtap="goToCategory" data-college="{{item.name}}">
+      <view class="icon-circle" style="background: {{item.color}}"><van-icon name="{{item.icon}}" size="24px" color="#fff"/></view>
+      <text class="grid-text">{{item.name}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{activeZone === '考研资料'}}" class="grid-box">
+    <view class="grid-item" wx:for="{{postgradCategories}}" wx:key="name" bindtap="goToSearchWithZone" data-keyword="{{item.name}}" data-zone="考研资料">
+      <view class="icon-circle" style="background: {{item.color}}"><van-icon name="{{item.icon}}" size="24px" color="#fff"/></view>
+      <text class="grid-text">{{item.name}}</text>
+    </view>
+  </view>
+
+  <view class="section-title"><view class="red-dot"></view><text>最近更新</text></view>
+
+  <view class="resource-list">
+    <block wx:for="{{recentResources}}" wx:key="id">
+      <view class="clean-card" bindtap="goToDetail" data-item="{{item}}">
+        <view class="card-title">{{item.title}}</view>
+        <view class="card-meta">
+          <text class="tag">{{item.zone_type}}</text>
+          <text style="margin-left:10px;" wx:if="{{item.course_name}}">课程: {{item.course_name}}</text>
+        </view>
+        <view class="card-bottom">
+          <van-rate value="{{item.avg_rating}}" readonly allow-half size="12" />
+          <text class="score-text">{{item.avg_rating > 0 ? item.avg_rating + '分' : '暂无评分'}}</text>
+          <text class="format-text">{{item.file_format}}</text>
+        </view>
+      </view>
+    </block>
+    <van-empty wx:if="{{recentResources.length === 0}}" description="该专区暂无资料" />
+  </view>
+</view>
+
+<view class="publish-btn" bindtap="goToUpload"><van-button type="info" round shadow icon="plus">发布</van-button></view>

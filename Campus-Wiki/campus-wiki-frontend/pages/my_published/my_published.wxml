@@ -1,0 +1,8 @@
+<view class="resource-list" wx:if="{{resources.length > 0}}">
+  <view class="clean-card" wx:for="{{resources}}" wx:key="id" bindtap="goToDetail" data-item="{{item}}">
+    <view class="card-title">{{item.title}}</view>
+    <view class="card-meta">所属专区: {{item.zone_type}} | 格式: {{item.file_format}}</view>
+    <view class="card-time">发布时间: 刚刚</view>
+  </view>
+</view>
+<van-empty wx:else description="你还没有发布过资料哦" />

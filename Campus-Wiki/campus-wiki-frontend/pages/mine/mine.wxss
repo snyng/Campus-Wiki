@@ -1,0 +1,6 @@
+page { background: #f4f5f7; padding-bottom: 80px; }
+.mine-header { background: #1989fa; padding: 40px 0; display: flex; flex-direction: column; align-items: center; margin-bottom: 15px; color: #fff; }
+.avatar-box { width: 70px; height: 70px; border-radius: 50%; overflow: hidden; margin-bottom: 10px; background: #fff; }
+.avatar { width: 100%; height: 100%; }
+.nickname { font-size: 18px; font-weight: bold; margin-bottom: 5px; }
+.bio { font-size: 13px; opacity: 0.8; }

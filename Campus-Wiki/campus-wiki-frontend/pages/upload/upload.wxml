@@ -1,0 +1,30 @@
+<view style="padding-top: 10px;">
+  <view class="custom-form-card">
+    <van-cell-group border="{{ false }}">
+      <van-field label="资料标题" placeholder="如: 2023期末真题(必填)" bind:change="onTitleChange" />
+      
+      <picker mode="selector" range="{{zoneList}}" bindchange="onZonePickerChange">
+        <van-cell title="所属专区" value="{{zone_type || '点击选择专区(必填)'}}" is-link />
+      </picker>
+
+      <view style="position: relative; z-index: 99;" wx:if="{{zone_type === '课程相关'}}">
+        <van-field label="关联课程" value="{{course_name}}" placeholder="输入关键字智能匹配" bind:input="onCourseInput" bind:focus="onCourseInput" />
+        <scroll-view scroll-y class="suggestion-list" wx:if="{{showSuggestions}}">
+          <view class="suggestion-item" wx:for="{{suggestedCourses}}" wx:key="*this" bindtap="selectCourse" data-name="{{item}}">
+            <van-icon name="search" style="margin-right:8px;" color="#1989fa"/> {{item}}
+          </view>
+        </scroll-view>
+      </view>
+
+      <picker mode="selector" range="{{postgradSubjects}}" bindchange="onSubjectPickerChange" wx:if="{{zone_type === '考研资料'}}">
+        <van-cell title="所属科目" value="{{course_name || '点击强制选择(必填)'}}" is-link />
+      </picker>
+
+      <van-cell title="上传文件" value="{{fileName || '点击选择任意文件(必填)'}}" is-link bind:click="chooseFile" />
+    </van-cell-group>
+  </view>
+
+  <view style="margin: 40px 20px;">
+    <van-button type="info" block round bind:click="submitResource" size="large">立即发布入库</van-button>
+  </view>
+</view>

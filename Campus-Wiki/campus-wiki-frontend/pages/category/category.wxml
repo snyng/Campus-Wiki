@@ -1,0 +1,19 @@
+<view class="category-container">
+  <scroll-view class="left-menu" scroll-y>
+    <view class="menu-item {{activeIndex === index ? 'active' : ''}}" 
+          wx:for="{{terms}}" wx:key="index" 
+          bindtap="switchTerm" data-index="{{index}}">
+      {{item.name}}
+    </view>
+  </scroll-view>
+
+  <scroll-view class="right-content" scroll-y>
+    <view class="content-title">{{terms[activeIndex].name}} 课程安排</view>
+    <view class="course-grid">
+      <view class="course-item" wx:for="{{terms[activeIndex].courses}}" wx:key="*this" bindtap="goToSearch" data-course="{{item}}">
+        <van-icon name="label-o" color="#1989fa" size="20px" />
+        <text class="course-name">{{item}}</text>
+      </view>
+    </view>
+  </scroll-view>
+</view>

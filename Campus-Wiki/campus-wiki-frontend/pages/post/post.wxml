@@ -1,0 +1,12 @@
+<view class="post-container">
+  <van-field value="{{title}}" placeholder="加个标题更醒目 (可选)" bind:change="onTitleChange" border="{{false}}" custom-style="font-size:18px; font-weight:bold;" />
+  <van-field value="{{content}}" type="textarea" placeholder="分享你的学习心得、求助问题或所需资料..." autosize="{{ {minHeight: 120} }}" bind:change="onContentChange" border="{{false}}" />
+  
+  <view class="uploader-box">
+    <van-uploader file-list="{{ fileList }}" bind:after-read="afterRead" bind:delete="deleteImg" max-count="9" multiple />
+  </view>
+
+  <view style="margin: 40px 20px;">
+    <van-button type="primary" block round bind:click="submitPost">发表帖子</van-button>
+  </view>
+</view>

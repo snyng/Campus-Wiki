@@ -1,0 +1,28 @@
+<van-search value="{{ keyword }}" placeholder="搜索资料或课程..." bind:search="onSearchEvent" bind:change="onInput" focus show-action bind:cancel="goBack"/>
+
+<view class="search-header" wx:if="{{hasSearched}}">
+  <text wx:if="{{searchZone}}">在 [{{searchZone}}] 专区内搜索：</text>
+  <text wx:else>在全站搜索：</text>
+  <text class="highlight-text">{{keyword}}</text>
+</view>
+
+<view class="result-list" wx:if="{{hasSearched && results.length > 0}}">
+  <view class="result-card" wx:for="{{results}}" wx:key="id" bindtap="goToDetail" data-item="{{item}}">
+    <view class="icon-box">
+      <van-icon name="description" size="30px" color="#1989fa" />
+      <view class="format-badge">{{item.file_format}}</view>
+    </view>
+    
+    <view class="info-box">
+      <view class="rich-title">
+        <text wx:for="{{item.richTitle}}" wx:for-item="node" wx:key="index" style="color:{{node.highlight ? '#ee0a24' : '#333'}}; font-weight:{{node.highlight ? 'bold' : 'normal'}}">{{node.text}}</text>
+      </view>
+      <view class="meta-info">分类: {{item.zone_type}} | 科目: {{item.course_name || '无'}}</view>
+    </view>
+  </view>
+</view>
+
+<view class="empty-state" wx:if="{{hasSearched && results.length === 0}}">
+  <image src="https://img.yzcdn.cn/vant/empty-image-default.png" class="empty-img"></image>
+  <view>暂无符合条件的搜索结果</view>
+</view>

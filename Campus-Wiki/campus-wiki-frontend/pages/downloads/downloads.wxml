@@ -1,0 +1,10 @@
+<view class="record-list" wx:if="{{records.length > 0}}">
+  <view class="record-item" wx:for="{{records}}" wx:key="id">
+    <van-icon name="checked" color="#07c160" size="24px" class="icon" />
+    <view class="info">
+      <view class="title">{{item.title}}</view>
+      <view class="time">提取时间: {{item.download_time}}</view>
+    </view>
+  </view>
+</view>
+<van-empty wx:else description="暂无下载记录" />

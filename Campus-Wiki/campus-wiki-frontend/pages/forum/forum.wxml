@@ -1,0 +1,36 @@
+<view class="forum-container">
+  <view class="post-card" wx:for="{{posts}}" wx:key="id">
+    <image class="avatar" src="{{item.avatar}}"></image>
+    <view class="post-right">
+      <view class="nickname">{{item.nickname}}</view>
+      <view class="post-title" wx:if="{{item.title}}">{{item.title}}</view>
+      <view class="post-content">{{item.content}}</view>
+      
+      <view class="image-grid" wx:if="{{item.images.length > 0}}">
+        <image class="grid-img" wx:for="{{item.images}}" wx:for-item="img" wx:key="*this" src="http://localhost:3000{{img}}" mode="aspectFill" bindtap="previewImg" data-url="http://localhost:3000{{img}}" data-urls="{{item.images}}"></image>
+      </view>
+
+      <view class="replies-box" wx:if="{{item.replies.length > 0}}">
+        <view class="reply-item" wx:for="{{item.replies}}" wx:for-item="reply" wx:key="id">
+          <text class="reply-user">{{reply.nickname}}：</text>
+          <text class="reply-text">{{reply.content}}</text>
+        </view>
+      </view>
+
+      <view class="post-bottom">
+        <text class="time">{{item.create_time}}</text>
+        <view catchtap="openReply" data-id="{{item.id}}" style="padding: 15px 0 15px 25px;">
+          <van-icon name="chat-o" size="22px" color="#576b95" />
+        </view>
+      </view>
+    </view>
+  </view>
+  <van-empty wx:if="{{posts.length === 0}}" description="暂无讨论帖子" />
+</view>
+
+<view class="publish-btn" bindtap="goToPost"><van-icon name="edit" size="24px" color="#fff" /></view>
+
+<van-popup show="{{ showReply }}" position="bottom" bind:close="closeReply" custom-style="padding: 10px 15px; background: #fff; display: flex; align-items: center; z-index: 9999;">
+  <van-field value="{{ replyContent }}" placeholder="写下你的评论..." border="{{ false }}" bind:change="onReplyInput" custom-style="flex: 1; background: #f1f2f6; border-radius: 20px; padding: 6px 15px;" />
+  <van-button type="info" size="small" round bind:click="submitReply" custom-style="margin-left: 10px;">发送</van-button>
+</van-popup>
